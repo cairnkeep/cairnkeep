@@ -3,7 +3,7 @@
 **Status:** Ready
 **Track:** Quickstart
 **Time:** 25 minutes
-**Tested with:** Cairnkeep 2.29.0
+**Tested with:** Cairnkeep 2.30.0
 
 ## Outcome
 

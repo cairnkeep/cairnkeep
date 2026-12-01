@@ -8,6 +8,7 @@ const MINIMUM_SDK = [1, 32, 1];
 const MINIMUM_NODE_SERVER = [2, 0, 5];
 const TRANSITIVE_MINIMUMS = new Map([
   ["body-parser", [2, 4, 0]],
+  ["cross-spawn", [7, 1, 0]],
   ["fast-uri", [3, 1, 9]],
   ["hono", [4, 13, 13]],
   ["ip-address", [10, 7, 4]],

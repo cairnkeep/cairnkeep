@@ -1,7 +1,7 @@
 # L24 - Reviewed knowledge exchange
 
 **Status:** Ready
-**Tested with:** Cairnkeep 2.29.0 and Node.js 22 or newer
+**Tested with:** Cairnkeep 2.30.0 and Node.js 22 or newer
 **Time:** 35 minutes
 
 ## Outcome
@@ -13,14 +13,16 @@ memory or publisher trust.
 
 ## Exercise
 
-Create a disposable OKF 0.2 bundle:
+Create a disposable OKF 0.3 bundle (requires Cairnkeep 2.30 or newer):
 
 ```bash
 lab=$(mktemp -d)
 mkdir -p "$lab/source/concepts" "$lab/project"
 cat >"$lab/source/index.md" <<'EOF'
 ---
-okf_version: "0.2"
+okf_version: "0.3"
+title: Local catalog
+license: CC0-1.0
 ---
 # Local catalog
 
@@ -71,8 +73,7 @@ cairn pack validate-okf "$lab/export"
 
 ## Common failures
 
-- In stable 2.29, a concept without YAML `type` fails validation. The unreleased
-  candidate skips such Markdown with a diagnostic and never exposes it through
+- Markdown without YAML `type` is skipped with a diagnostic and never exposed through
   pack tools. YAML aliases, symlinks, invalid UTF-8 and unsafe paths still fail.
 - Git input needs an explicit `--ref`; local validation/import does not use the
   network.
@@ -90,10 +91,10 @@ configured endpoint; substring search and link traversal stay local. Export
 applies redaction, but explicit review of both preview and output is still
 required before publication.
 
-## Candidate extension: current reviews and OKF 0.3
+## Current reviews and OKF 0.3
 
-This extension requires the unreleased OKF 0.3 source candidate, not stable
-2.29. Do not present it as installed availability in a stable-only lesson.
+This exercise requires 2.30.0 or newer; 0.1/0.2 imports remain compatible and
+exports still use 0.2. Until publication, use a qualified source installation.
 
 In a second disposable source, declare `okf_version: "0.3"` and add root
 `title`, `description` and `license`. Include an untyped README and SKILL file;
@@ -125,7 +126,7 @@ unset CAIRN_PACK_BASE_DIR
 rm -rf "$lab"
 ```
 
-- Validation and import preserve OKF 0.1/0.2 provenance without modifying the
+- Validation and import preserve OKF 0.1/0.2/0.3 provenance without modifying the
   source.
 - Related-document retrieval is deterministic, closed-world, and read-only.
 - The regression fixture detects wrong top results, stale metadata, missing

@@ -4,7 +4,7 @@ This public learning path teaches Cairnkeep through small, verifiable outcomes.
 It is the technical source for guides, workshops, and independently reviewed
 publication material.
 
-Current compatibility baseline: **2.29.0**. Existing Ready exercises retain their
+Current compatibility baseline: **2.30.0**. Existing Ready exercises retain their
 readiness status with current CLI installation pins; this does not claim new
 filming or a fresh human rehearsal of every lesson. The new
 [opt-in continuity lab](../memory-continuity-workflow.md) and its recording

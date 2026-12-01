@@ -1,14 +1,14 @@
 # Open Knowledge Format exchange
 
-Cairnkeep can ingest Open Knowledge Format (OKF) 0.1 and 0.2 bundles as
+Cairnkeep 2.30 can ingest Open Knowledge Format (OKF) 0.1, 0.2 and 0.3 bundles as
 immutable context packs and can export an explicitly reviewed subset of local
 knowledge as OKF 0.2. This is an exchange boundary, not a second memory store,
 an agent runtime, or a synchronization service.
 
-The unreleased source candidate additionally reads OKF 0.3. Existing 0.1/0.2
-imports and the 0.2 export format remain supported; no installed pack is
-rewritten or automatically updated. The compatibility rules below describe
-that candidate, not an already published release.
+OKF 0.3 support requires version 2.30.0 or newer. Existing 0.1/0.2 imports and
+the 0.2 export format remain supported; no installed pack is rewritten or
+automatically updated. Before publication, exercise the verified source
+candidate rather than expecting an older installed package to support 0.3.
 
 ## Validate and import
 
@@ -26,7 +26,7 @@ validated UTF-8 bundle files into a new immutable object and never modifies the
 source.
 
 Validation rejects symlinks, devices, unsafe paths, invalid UTF-8, YAML aliases,
-duplicate YAML keys, and the normal context-pack size limits. In the candidate,
+duplicate YAML keys, and the normal context-pack size limits. From 2.30,
 Markdown without a non-empty `type` is skipped with a diagnostic rather than
 imported as a concept. This includes untyped `README.md`, `AGENTS.md` and
 `SKILL.md`; dot files/directories are excluded. Unknown metadata, including
@@ -41,9 +41,9 @@ generation and verification events, trust tier, status, staleness, links, and
 diagnostics. These are source assertions: Cairnkeep reports them but does not
 turn them into publisher authenticity or executable authority.
 
-## OKF 0.3 compatibility (unreleased)
+## OKF 0.3 compatibility (since 2.30)
 
-The candidate follows the [upstream 0.3 specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)
+Cairnkeep follows the [upstream 0.3 specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)
 for the exchange features described here:
 
 - Root `index.md` accepts `title`, `description`, `license` and extension
@@ -83,7 +83,7 @@ Broken and unsafe local links remain diagnostics. The derived graph cache lives
 outside immutable objects and is keyed by the authoritative pack digest; it can
 always be rebuilt from the object.
 
-The candidate also recognizes reference-style Markdown links and replacement
+Version 2.30 also recognizes reference-style Markdown links and replacement
 path fields. `/path.md` means the bundle root, not the host filesystem; other
 paths resolve relative to the containing file. Only declared 0.1/0.2 or
 unversioned bundles can use the legacy bundle-root fallback for an unresolved

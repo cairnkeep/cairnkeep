@@ -7,7 +7,7 @@
 
 1. State the boundary: OKF is portable context exchange, not a second memory
    owner, agent loop, trust authority, or background sync service.
-2. Show a two-concept synthetic OKF 0.2 directory and run
+2. Show a two-concept synthetic OKF 0.3 directory on Cairnkeep 2.30+ and run
    `cairn pack validate-okf`.
 3. Import it with an ID, semantic version, and license; point out that the
    source directory remains unchanged and the pack digest is authoritative.
@@ -30,10 +30,10 @@
 - Do not claim publisher authenticity, semantic correctness, or quality gains.
 - Remove the disposable pack object and project pointer on camera.
 
-## Candidate-only insert: OKF 0.3
+## Current-review demonstration (Cairnkeep 2.30+)
 
-Record only against the verified source candidate until a release includes it;
-otherwise omit this insert and keep the stable 0.2 demonstration above.
+Record only against verified 2.30+ bytes. Until publication, use the qualified
+source candidate and identify it as such. No new recording is claimed here.
 
 1. Add bundle title/license metadata, an untyped README and SKILL file. Show
    that packaging files do not become searchable instructions.

@@ -26,7 +26,7 @@ function check(label, mutate, expected) {
 try {
   check("valid dependency graph", () => {}, null);
   for (const lockPath of ['package-lock.json', 'mcp-memory-server/package-lock.json']) {
-    for (const [name, vulnerable] of [['body-parser', '2.3.0'], ['fast-uri', '3.1.8'], ['ip-address', '10.7.3']]) {
+    for (const [name, vulnerable] of [['body-parser', '2.3.0'], ['cross-spawn', '7.0.6'], ['fast-uri', '3.1.8'], ['ip-address', '10.7.3']]) {
       check(`${lockPath} rejects vulnerable ${name}`, x => {
         x[lockPath].packages[`node_modules/${name}`].version = vulnerable;
       }, new RegExp(`resolved ${name}: requires`));

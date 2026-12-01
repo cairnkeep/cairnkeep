@@ -22,6 +22,13 @@ does not require republishing the npm package.
 
 ## Release contract
 
+For the [Windows batch-argument advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), both lock graphs must resolve
+`cross-spawn` 7.1.0 or newer (2.30 locks 7.1.2). Refresh and audit consumer/overlay
+lockfiles too: changing only the core version can retain an older transitive
+resolution. Keep upstream dependency ranges and do not add npm overrides.
+The native Windows contracts exercise literal batch arguments and PATH lookup;
+source and installed-package audits must pass before publication or rollout.
+
 The locked CycloneDX generator and its JSON validator dependencies are build-only
 tools. Generator 7 requires explicit `ajv`, `ajv-formats` and
 `ajv-formats-draft2019`; keep their exact development pins and `--validate`.
