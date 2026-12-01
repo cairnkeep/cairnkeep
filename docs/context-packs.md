@@ -149,8 +149,10 @@ digest cannot inherit it.
 
 ## Open Knowledge Format exchange
 
-Use `cairn pack validate-okf` and `cairn pack import-okf` to consume OKF 0.1 or
-0.2 as an immutable pack. Use the preview-and-confirm `cairn pack export-okf`
+Use `cairn pack validate-okf` and `cairn pack import-okf` to consume OKF 0.1,
+0.2 or (from Cairnkeep 2.30) 0.3 as an immutable pack. Use the preview-and-confirm `cairn pack export-okf`
 workflow to export only named project Markdown and promoted shared notes. See
 [Open Knowledge Format exchange](open-knowledge-format.md) for the provenance,
 graph, privacy, regression, and external-adapter decision contracts.
+OKF 0.3 adds current verification timestamps and replacement links; reading it
+does not rewrite installed objects or change the 0.2 export format.

@@ -13,7 +13,7 @@ project sources and outside facts still need their own verification.
 
 ## Start with the right boundary
 
-### Installed-package trial: 2.29.0
+### Installed-package trial: 2.30.0
 
 Use the exact published version, never an unpinned channel, for a repeatable
 isolated trial. Package availability is not deployment-specific admission.
@@ -25,7 +25,7 @@ Install into a new prefix and run the maintained installed-package drill:
 ```sh
 trial=$(mktemp -d)
 npm install --prefix "$trial" --ignore-scripts --no-audit --no-fund \
-  @cairnkeep/cli@2.29.0
+  @cairnkeep/cli@2.30.0
 cp "$trial/node_modules/@cairnkeep/cli/scripts/test-memory-context-installed.mjs" \
   "$trial/installed-drill.mjs"
 node "$trial/installed-drill.mjs" "$trial/node_modules/@cairnkeep/cli"
@@ -40,7 +40,7 @@ legacy bytes, explicit fresh init, graph/map/feedback and managed epoch recovery
 it does not upgrade a server or prove
 autonomous task quality. Keep the prefix for inspection. The full source replay
 below independently covers two-client handoff and the combined workflow.
-Stable lesson compatibility pins are 2.29.0; new-format teaching material remains
+Stable lesson compatibility pins are 2.30.0; new-format teaching material remains
 a brief, not a newly recorded lesson or independent-human pilot.
 
 The released CLI still requires Node 22 or newer. Fresh tracked stores additionally

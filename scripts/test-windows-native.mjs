@@ -27,6 +27,7 @@ await import("./test-container-health.mjs");
 await import("./test-remote-doctor.mjs");
 await import("./test-omp-staged-security.mjs");
 await import("./test-release-verification.mjs");
+await import("./test-cross-spawn-security.mjs");
 const sandbox = mkdtempSync(join(tmpdir(), "cairn-windows-native-"));
 const originalBase = process.env.CAIRN_AGENTFS_BASE_DIR;
 const originalPackBase = process.env.CAIRN_PACK_BASE_DIR;

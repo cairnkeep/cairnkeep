@@ -5,10 +5,33 @@ All notable user-facing changes are documented here. This project follows
 
 ## [Unreleased]
 
+## [2.30.0] - 2026-12-01
+
+### Portable knowledge and current review metadata
+
+- Read OKF 0.3 bundles with root metadata, nested extensions, singleton optional
+  lists and conservative timestamp-based verification/freshness. Exclude
+  non-concept Markdown and dot paths from new imports. Keep obsolete reviews
+  as source history, not current human-review labels, including for old bundles.
+- Add reference-style and deprecated-replacement links with version-bound
+  legacy path fallback. Preserve immutable objects, local-only reads and the
+  existing OKF 0.2 export format; execute no imported instructions or computation.
+- Bound local link targets and avoid quadratic scans of repeated brackets or
+  unterminated targets; exercise adversarial bodies in a deadline-limited child.
+- Update the OKF operating guide, lesson and recording script for 2.30 while
+  preserving the distinction between source assertions and approval authority.
+
+### Build and workflow maintenance
+
 - Upgrade the build-only CycloneDX generator to 7.0.1 and explicitly pin its
   JSON validation dependencies. Retain validated CycloneDX 1.6 output; verify
   repeat-generation byte equality and reject malformed schema controls. No
-  runtime dependency or published release changes.
+  new runtime dependency declarations.
+- Resolve `cross-spawn` to 7.1.2 in both lock graphs for the Windows batch-file
+  argument-injection advisory, retaining upstream dependency ranges and no
+  overrides. Add direct and nested vulnerable-version rejection controls.
+- Refresh SHA-pinned Scorecard and CodeQL actions and Node 22 development type
+  definitions without broadening workflow permissions or runtime requirements.
 
 ## [2.29.0] - 2026-11-15
 

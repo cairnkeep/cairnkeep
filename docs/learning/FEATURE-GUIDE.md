@@ -1,6 +1,6 @@
 # Cairnkeep feature guide
 
-**Baseline:** Cairnkeep 2.29.0
+**Baseline:** Cairnkeep 2.30.0
 
 This is the step-back map for choosing and operating Cairnkeep features. The
 [course labs](https://github.com/cairnkeep/cairnkeep-course-labs) provide one
@@ -18,6 +18,8 @@ retention contract.
 Version 2.14 adds OKF 0.1/0.2 import, structured provenance,
 deterministic links, and reviewed OKF 0.2 export; see
 [L24](lessons/L24-okf-exchange.md).
+Version 2.30 extends L24 with OKF 0.3 current-review timestamp checks, root
+metadata and replacement links. The 0.2 export format remains unchanged.
 Version 2.15 adds local bounded playbooks and private outcome receipts; see
 [L25](lessons/L25-playbooks.md).
 Version 2.15.4 makes generic task-derived, project-scoped retrieval the first

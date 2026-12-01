@@ -1,7 +1,7 @@
 # L24 - Reviewed knowledge exchange
 
 **Status:** Ready
-**Tested with:** Cairnkeep 2.29.0 and Node.js 22 or newer
+**Tested with:** Cairnkeep 2.30.0 and Node.js 22 or newer
 **Time:** 35 minutes
 
 ## Outcome
@@ -13,14 +13,16 @@ memory or publisher trust.
 
 ## Exercise
 
-Create a disposable OKF 0.2 bundle:
+Create a disposable OKF 0.3 bundle (requires Cairnkeep 2.30 or newer):
 
 ```bash
 lab=$(mktemp -d)
 mkdir -p "$lab/source/concepts" "$lab/project"
 cat >"$lab/source/index.md" <<'EOF'
 ---
-okf_version: "0.2"
+okf_version: "0.3"
+title: Local catalog
+license: CC0-1.0
 ---
 # Local catalog
 
@@ -34,7 +36,8 @@ title: Synthetic policy
 description: Offline course fixture.
 sources:
   - resource: urn:course:fixture
-verified: { by: human:course-reviewer }
+generated: { by: process:course-fixture, at: 2026-08-01T00:00:00Z }
+verified: { by: human:course-reviewer, at: 2026-08-02T00:00:00Z }
 ---
 # Synthetic policy
 
@@ -70,8 +73,8 @@ cairn pack validate-okf "$lab/export"
 
 ## Common failures
 
-- A concept without YAML `type`, a YAML alias, a symlink, invalid UTF-8, or an
-  unsafe path fails validation.
+- Markdown without YAML `type` is skipped with a diagnostic and never exposed through
+  pack tools. YAML aliases, symlinks, invalid UTF-8 and unsafe paths still fail.
 - Git input needs an explicit `--ref`; local validation/import does not use the
   network.
 - Export rejects broad private/runtime paths and accepts only named Markdown or
@@ -88,6 +91,27 @@ configured endpoint; substring search and link traversal stay local. Export
 applies redaction, but explicit review of both preview and output is still
 required before publication.
 
+## Current reviews and OKF 0.3
+
+This exercise requires 2.30.0 or newer; 0.1/0.2 imports remain compatible and
+exports still use 0.2. Until publication, use a qualified source installation.
+
+In a second disposable source, declare `okf_version: "0.3"` and add root
+`title`, `description` and `license`. Include an untyped README and SKILL file;
+validate/import and confirm neither enters the pack manifest or read/search
+results. They are packaging files, not approved skills or executable authority.
+
+Move the policy's `generated.at` forward to `2026-08-03T00:00:00Z` without
+changing the verification. Import under a different ID (or use the explicit
+update check/confirmation workflow). Its old human review must now yield
+`unverified`. Add a new verification at `2026-08-04T00:00:00Z`: only a new
+digest-pinned import/update may show the declared human-review label again.
+The old object and original verification history remain unchanged.
+
+Also try an offset-bearing `stale_after`, a malformed deadline, and a deprecated
+concept with `superseded_by: ./replacement.md`. Inspect staleness diagnostics
+and the replacement edge. None of these metadata claims grant authorization.
+
 An external knowledge adapter remains deferred unless a representative task
 demonstrates a necessary capability that memory, promoted notes, context packs,
 links, embeddings, and OKF exchange cannot provide with lower operational and
@@ -102,7 +126,7 @@ unset CAIRN_PACK_BASE_DIR
 rm -rf "$lab"
 ```
 
-- Validation and import preserve OKF 0.1/0.2 provenance without modifying the
+- Validation and import preserve OKF 0.1/0.2/0.3 provenance without modifying the
   source.
 - Related-document retrieval is deterministic, closed-world, and read-only.
 - The regression fixture detects wrong top results, stale metadata, missing
