@@ -511,6 +511,19 @@ indexes from valid full records but does not discard an invalid full record;
 only capture retention, explicit prune, or explicit uninstall purge removes
 trajectory sessions.
 
+Unreleased `trajectory search` and `trajectory read` are local commands
+for already captured evidence. They require an explicit project and apply
+the current built-in, process-environment and project redaction rules to
+payloads before matching or output. To select a custom rule file, export
+`CAIRN_REDACTION_FILE` or `CAIRN_TRAJECTORY_REDACTION_FILE` in the invoking
+process; the commands do not source a project's `.ai/.env`. Otherwise they
+use `.ai/trajectory-redaction.json` if present. Invalid or unsafe rule files
+fail closed. This does not rewrite earlier capture, change the older
+`trajectory show` behavior, or sanitize copies of past output. Do not put
+secrets on the command line; shell history, process arguments and returned
+snippets can all expose sensitive information. No results are uploaded or
+automatically added to agent context.
+
 ## Capability callback flow
 
 Callback measurement has three consents, all separately default-off where

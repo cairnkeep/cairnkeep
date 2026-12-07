@@ -28,7 +28,13 @@ _cairn_complete() {
     doctor) COMPREPLY=( $(compgen -W "--repair --remote --search --scope --project-id --timeout-ms --json" -- "$current") ) ;;
     security) COMPREPLY=( $(compgen -W "doctor --project --json" -- "$current") ) ;;
     team) COMPREPLY=( $(compgen -W "connect disconnect init project member credential create set remove issue revoke serve mcp list read search history propose proposals proposal-show review audit audit-export audit-verify audit-archive doctor backup restore memory-delete --backup --previous --page-size --cursor --read-only --organization --data --project --roles --class --expires-at --output --input --confirm --port --key --query --proposal --decision --revision --project-root --connection --client --url --token-file --harness --access --apply --yes" -- "$current") ) ;;
-    trajectory) COMPREPLY=( $(compgen -W "list show prune --json --dry-run" -- "$current") ) ;;
+    trajectory)
+      case "${COMP_WORDS[2]:-}" in
+        search) COMPREPLY=( $(compgen -W "--project --session --kind --since --until --limit --max-bytes --json" -- "$current") ) ;;
+        read) COMPREPLY=( $(compgen -W "--project --around --radius --expect-digest --max-bytes --json" -- "$current") ) ;;
+        *) COMPREPLY=( $(compgen -W "list show prune search read --json --dry-run" -- "$current") ) ;;
+      esac
+      ;;
     artifact) COMPREPLY=( $(compgen -W "list show delete prune --kind --session --json --dry-run --include-protected" -- "$current") ) ;;
     evidence) COMPREPLY=( $(compgen -W "list show delete prune doctor --status --json --dry-run --repair" -- "$current") ) ;;
     playbook) COMPREPLY=( $(compgen -W "list status init set enable disable reset check record receipts instructions doctor minimal balanced strict must should may off start finish install remove context.recall context.explore work.plan verify.tests review.repository review.security docs.update learning.capture --project --json --enforce --complexity --familiarity --risk --public-change --changed --change-type --completed --skipped --failed --actor --actor-kind --session --policy --decision --event --action --outcome --reason" -- "$current") ) ;;
@@ -106,7 +112,7 @@ _cairn() {
     'doctor:check runtime dependencies and endpoints'
     'security:audit local security posture'
     'team:operate opt-in reviewed team continuity'
-    'trajectory:inspect and prune local session trajectories'
+    'trajectory:search, inspect and prune local session trajectories'
     'artifact:inspect, delete, and prune local artifacts'
     'evidence:inspect and manage local Git-linked work evidence'
     'playbook:evaluate and record bounded agent workflow policy'
@@ -142,7 +148,7 @@ _cairn() {
     security) _values 'security command' doctor '--project[project root]:directory:_files -/' '--json[emit JSON]' ;;
     memory-context) _values 'memory context command' init status doctor backup restore inspect set-freshness entity link set remove related map feedback list export forget '--entity[explicit ID or alias]:entity:' '--direction[traversal direction]:direction:(outbound inbound both)' '--depth[bounded traversal]:depth:(1 2)' '--limit[node or map entry limit]:limit:' '--max-bytes[map UTF-8 budget 1024..8192]:bytes:' '--scope[concrete memory scope]:scope:' '--project[project root]:directory:_files -/' '--key[live ordinary key]:key:' '--input[snapshot or curation JSON]:file:_files' '--output[new snapshot file]:file:_files' '--apply[apply confirmed plan]' '--confirm[exact plan digest]:digest:' '--json[emit JSON]' ;;
     team) _values 'team command' connect disconnect init project member credential create set remove issue revoke serve mcp list read search history propose proposals proposal-show review audit audit-export audit-verify audit-archive doctor backup restore memory-delete '--previous[previous archive segment]:file:_files' '--backup[verified backup file]:file:_files' '--page-size[page bound]:value:' '--cursor[continuation]:value:' '--read-only[observe-only backup]' '--organization[team option]:value:' '--data[team option]:value:' '--project[team option]:value:' '--roles[team option]:value:' '--class[team option]:value:' '--expires-at[team option]:value:' '--output[team option]:value:' '--input[team option]:value:' '--confirm[team option]:value:' '--port[team option]:value:' '--key[team option]:value:' '--query[team option]:value:' '--proposal[team option]:value:' '--decision[team option]:value:' '--revision[team option]:value:' '--apply[apply plan]' '--yes[confirm plan]' '--client[client diagnostics]' '--url[team URL]:value:' '--token-file[private credential file]:file:_files' '--harness[team adapters]:value:' '--access[tool profile]:value:(read-only full)' '--connection[private connection file]:file:_files' '--project-root[team option]:value:' ;;
-    trajectory) _values 'trajectory command' list show prune ;;
+    trajectory) _values 'trajectory command' list show prune search read ;;
     artifact)
       case $words[3] in
         list) _arguments '--kind[filter by exact artifact kind]:kind:(compaction_summary diff test_output generated_file)' '--session[filter by exact session reference]:session:' '--json[emit JSON]' ;;
@@ -267,7 +273,7 @@ complete -c cairn -n "__fish_seen_subcommand_from team" -l harness -r -a "claude
 complete -c cairn -n "__fish_seen_subcommand_from team" -l access -r -a "read-only full"
 complete -c cairn -n "__fish_seen_subcommand_from team" -l apply
 complete -c cairn -n "__fish_seen_subcommand_from team" -l yes
-complete -c cairn -n "__fish_seen_subcommand_from trajectory" -a "list show prune"
+complete -c cairn -n "__fish_seen_subcommand_from trajectory; and not __fish_seen_subcommand_from list show prune search read" -a "list show prune search read"
 complete -c cairn -n "__fish_seen_subcommand_from artifact" -a "list show delete prune"
 complete -c cairn -n "__fish_seen_subcommand_from artifact; and __fish_seen_subcommand_from list" -l kind -r
 complete -c cairn -n "__fish_seen_subcommand_from artifact; and __fish_seen_subcommand_from list" -l session -r

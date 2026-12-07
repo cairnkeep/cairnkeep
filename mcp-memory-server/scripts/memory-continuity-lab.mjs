@@ -40,6 +40,7 @@ net.Socket.prototype.connect = deny; tls.connect = deny; globalThis.fetch = deny
   const active = new Set();
   return {
     root, projects, env,
+    offlineEnv: { ...env, NODE_OPTIONS: `--import=${pathToFileURL(preload).href}` },
     assertOffline() { assert.equal(existsSync(networkMarker), false, 'local continuity paths attempted network access'); },
     async connect(project = 'alpha', extra = {}, label = 'fixture-reader') {
       assert.ok(Object.hasOwn(projects, project), 'unknown lab project');

@@ -41,3 +41,12 @@ This lab does not enable production features, revise any earlier lesson's
 readiness, or require a new subscription, local inference service or recording.
 Contributors can also build the source checkout and run
 `npm --prefix mcp-memory-server run check:evidence-continuation` offline.
+
+### Optional development-build comparison
+
+Run `npm --prefix mcp-memory-server run study:trajectory-evidence` to compare
+reviewed memory, literal session evidence, both together, and plain files
+holding the same information. Explain why the combined and file arms tie,
+why only live or reviewed sources can establish the current route, and why
+an exact historical error can be recovered without loading a full session.
+Keep capture and all lab state disposable.

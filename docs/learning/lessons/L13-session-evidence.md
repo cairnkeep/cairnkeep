@@ -23,6 +23,9 @@ confusing it with reviewed durable memory.
   fail-open capture behavior.
 - Compaction summaries as harness-produced continuity evidence, never trusted
   instructions and never automatic fresh-session context.
+- Unreleased: find an exact error across retained local sessions without
+  opening a full transcript. Use the hit's session ID, sequence, and digest
+  to read just that event; explain what a missing or pruned hit does not prove.
 - `cairn trajectory`, `cairn notes`, `cairn artifact`, `cairn evidence`, and `cairn doctor
   --repair` inspection and recovery paths.
 
@@ -49,6 +52,19 @@ cairn notes doctor --json
 cairn trajectory prune --dry-run --json
 cairn artifact list --json
 ```
+
+On a development build with local trajectory search, repeat the lookup from
+another working directory:
+
+```bash
+cairn trajectory search 'TypeError: course fixture' --project /path/to/lab --json
+cairn trajectory read SESSION --around SEQUENCE --expect-digest SHA256 \
+  --radius 0 --project /path/to/lab --json
+```
+
+Replace the uppercase placeholders with the returned locator. Use a captured
+literal that actually occurred in the fixture, and compare it with any current
+reviewed note before relying on it.
 
 ## Acceptance criteria
 

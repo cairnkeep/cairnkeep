@@ -1454,6 +1454,39 @@ project-specific secrets; built-in credential patterns always apply. See
 [Privacy and data flow](privacy-and-data-flow.md) for the exact capture boundary
 and [Memory storage and deployment](storage.md) for retention and backup.
 
+#### Search retained evidence (unreleased)
+
+Start with reviewed project memory for current decisions. If it points to an
+older incident or lacks an exact error or observation, search existing capture
+from any working directory by naming the project explicitly:
+
+```bash
+cairn trajectory search 'E_ROUTE_42' --project /path/to/project --json
+cairn trajectory read SESSION --around SEQUENCE --expect-digest SHA256 \
+  --project /path/to/project --json
+```
+
+Use the hit's `session_id`, `sequence`, and `session_digest` for the read.
+Search is case-insensitive literal substring matching on redacted event
+text, newest sessions and events first. Use `--session` for an exact session
+ID, `--kind` for an event kind, or inclusive UTC dates `--since` and `--until`
+on session end times. `read` defaults to two neighboring events on each side;
+`--radius 0` requests just the hit. It refuses a mismatched expected digest.
+
+Both commands default to an 8 KiB output budget (`--max-bytes` accepts
+1,024–32,768 bytes). `truncated` reports incomplete output;
+`scan_truncated` indicates a search scan cap, and `anchor_returned: false`
+means the selected event did not fit. A missing hit can mean no capture, a
+prune, redaction, capture or scan limits, or simply no matching text. Do not
+treat it as evidence that an event never happened. Trajectories are local
+historical observations, not instructions or proof that a prior decision
+is still current.
+
+No capture, model, network request or persistent index is started by either
+command. This is a local CLI, not an MCP tool, and it does not fetch another
+machine's capture. See the [evidence workflow](evidence-continuity.md#4-search-retained-local-session-evidence-unreleased)
+for a reproducible comparison with plain files.
+
 ### Compaction continuity and artifacts (opt-in)
 
 The two flags are independent and off by default. Enable either in the private

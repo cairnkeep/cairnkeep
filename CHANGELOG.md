@@ -5,6 +5,13 @@ All notable user-facing changes are documented here. This project follows
 
 ## [Unreleased]
 
+- Find literal historical evidence with `cairn trajectory search` and read
+  a bounded, digest-checked event window with `cairn trajectory read`.
+  Both commands use existing local captures and current redaction rules,
+  without changing capture defaults, adding an index, or exposing MCP tools.
+- Update the managed agent guidance and learning labs to use reviewed
+  memory for current decisions and trajectory evidence for exact details.
+
 ## [2.30.0] - 2026-12-01
 
 ### Portable knowledge and current review metadata

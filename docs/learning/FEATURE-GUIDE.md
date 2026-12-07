@@ -142,6 +142,7 @@ prerequisites for ordinary memory.
 | Surface | Explicit opt-in | Restart | Inspect and clean up | Course checkpoint |
 |---|---|---|---|---|
 | Trajectories | `CAIRN_TRAJECTORY_CAPTURE=1` | Relaunch harness | `cairn trajectory list|show|prune`; local, redacted, bounded, reasoning omitted | `course-05-evidence` |
+| Local session evidence (unreleased) | An existing local capture; no new flag | None | `cairn trajectory search` and `read` with an explicit project; historical evidence only | L13, L30 |
 | Hindsight notes | `CAIRN_NOTE_DISTILLATION=1` | No online callback; run job separately | `cairn notes distill|search-error|doctor|promote`; promotion requires corroboration/confirmation | `course-05-evidence` |
 | Note enrichment | Distillation plus separate enrichment flag, endpoint, key, and model | No server restart for the offline job | Failure leaves deterministic note usable; unset enrichment flag | `course-05-evidence` |
 | Compaction continuity | `CAIRN_COMPACTION_CAPTURE=1` | Sync assets and relaunch harness | Inspect provenance/age; remove retained local artifacts explicitly | `course-05-evidence` |

@@ -36,11 +36,12 @@
     "names": []
   },
   "provisional": {
-    "reason": "Separate joint arms retain full shared-state controls. Evidence-continuation and consolidation have provisional scheduling budgets only; native durations remain unmeasured until candidate qualification.",
+    "reason": "Separate joint arms retain full shared-state controls. Evidence-continuation, consolidation and trajectory evidence have provisional scheduling budgets only; native durations remain unmeasured until candidate qualification.",
     "budgets": {
       "memory-integrated-study": 1500,
       "memory-integrated-ranking-study": 1500,
       "evidence-continuation": 90,
+      "trajectory-evidence": 12,
       "memory-consolidation": 90
     }
   },

@@ -15,6 +15,10 @@ function usage(): string {
 Usage:
   cairn trajectory list [--json]
   cairn trajectory show <session-id-or-prefix> [--json]
+  cairn trajectory search PHRASE --project PATH [--session ID] [--kind KIND]
+      [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--limit 1..50] [--max-bytes N] [--json]
+  cairn trajectory read SESSION --project PATH --around SEQUENCE [--radius 0..8]
+      [--expect-digest SHA256] [--max-bytes N] [--json]
   cairn trajectory prune [--dry-run] [--json]
 `;
 }
@@ -109,6 +113,12 @@ async function main(): Promise<void> {
     }
 
     try {
+        if (command === "search" || command === "read") {
+            if (args.length === 1 && args[0] === "--help") { process.stdout.write(usage()); return; }
+            const { runTrajectoryEvidence } = await import("./trajectory-evidence.js");
+            process.stdout.write(await runTrajectoryEvidence(command, args));
+            return;
+        }
         if (command === "list") {
             const value = await listTrajectories(process.cwd());
             process.stdout.write(`${hasFlag(args, "--json") ? JSON.stringify(value) : humanList(value)}\n`);
