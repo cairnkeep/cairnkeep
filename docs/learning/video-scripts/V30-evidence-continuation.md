@@ -26,9 +26,9 @@ Use deliberate pauses after digest comparisons and failure output. Keep commands
 visible long enough to read; use real disposable command output, not fabricated
 results. Keep the installed version pin and the unrecorded Brief status visible.
 
-Optional development-build insert (60 seconds, unreleased): search for a
+Optional insert (60 seconds, requires Cairnkeep 2.31.0 or later): search for a
 synthetic error with `cairn trajectory search` from the other cwd. Pause on
 the session ID, event sequence and digest; copy them into a bounded
 `cairn trajectory read`. Contrast what the old event proves with the current
 reviewed decision, then show the no-match result after pruning the disposable
-capture. Skip the insert when recording against 2.29.0.
+capture. Skip the insert when recording against an older release.

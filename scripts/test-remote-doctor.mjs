@@ -45,13 +45,15 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 const url='http://127.0.0.1:'+server.address().port+'/mcp';
-async function run(args=[],extraEnv={}){
+async function run(args=[],extraEnv={},timeoutMs=2000){
  const env={...process.env,HOME:sandbox,USERPROFILE:sandbox};
  for(const key of Object.keys(env))if(/^(CAIRN_|AGENT_MEMORY_|MCP_|ANYTHINGLLM_)/.test(key))delete env[key];
  Object.assign(env,{CAIRN_MEMORY_REMOTE_URL:url,CAIRN_MEMORY_HTTP_TOKEN:secret},extraEnv);
  const started=Date.now();
  return new Promise((resolve,reject)=>{
-  const deadlineArgs=args.includes('--timeout-ms')?[]:['--timeout-ms','300'];
+  // Healthy loopback responses are not a 300 ms performance contract on cold
+  // hosted runners. Exercise the short deadline only in deliberate stall cases.
+  const deadlineArgs=args.includes('--timeout-ms')?[]:['--timeout-ms',String(timeoutMs)];
   const child=spawn(process.execPath,[join(root,'bin/cairn'),'doctor','--remote','--json',...deadlineArgs,...args],{env,cwd:sandbox,stdio:['ignore','pipe','pipe']});
   let out='',err='';const timer=setTimeout(()=>{child.kill('SIGKILL');reject(Error('Remote doctor exceeded independent test deadline'));},5000);
   child.stdout.on('data',c=>out+=c);child.stderr.on('data',c=>err+=c);child.on('error',reject);
@@ -69,7 +71,7 @@ try{
  assert.ok(requests.slice(start).every(q=>q.headers['x-cairn-project']==='trial-project'&&q.headers['x-cairn-scopes']==='project'));
  mode='sse';r=await run();assert.equal(r.status,0,'SSE RPC responses must work');
  for(const [value,code,stage] of [['authentication','authentication_rejected','initialize'],['forbidden','access_rejected','initialize'],['redirect','redirect_refused','initialize'],['oversized','response_too_large','initialize'],['declared-oversize','response_too_large','initialize'],['malformed','protocol_error','initialize'],['wrong-server','protocol_error','initialize'],['initialize-stall','stage_timeout','initialize'],['discovery-stall','stage_timeout','discovery'],['read-stall','stage_timeout','read'],['read-body-stall','stage_timeout','read'],['search-stall','stage_timeout','search'],['no-observation','observation_unavailable','discovery'],['unsafe-annotations','observation_unavailable','discovery'],['tool-error','tool_error','read']]){
-  mode=value;r=await run(value==='search-stall'?['--search']:[]);assert.equal(r.status,1,value);assert.equal(r.report.ok,false,value);assert.equal(r.report.failure.code,code,value);assert.equal(r.report.failure.stage,stage,value);assert.ok(r.ms<2500,value+' not bounded');
+  mode=value;r=await run(value==='search-stall'?['--search']:[],{},code==='stage_timeout'?300:2000);assert.equal(r.status,1,value);assert.equal(r.report.ok,false,value);assert.equal(r.report.failure.code,code,value);assert.equal(r.report.failure.stage,stage,value);assert.ok(r.ms<2500,value+' not bounded');
  }
  mode='ok';
  for(const [args,env] of [[[],{CAIRN_MEMORY_HTTP_TOKEN:''}],[[],{CAIRN_MEMORY_REMOTE_URL:''}],[[],{CAIRN_MEMORY_REMOTE_URL:'http://user:password@127.0.0.1/mcp'}],[[],{CAIRN_MEMORY_REMOTE_URL:url+'?token=hidden'}],[[],{CAIRN_MEMORY_REMOTE_URL:url+'#fragment'}],[[],{CAIRN_MEMORY_HTTP_TOKEN:'unsafe\ntoken'}],[['--scope','project'],{}],[['--scope','all'],{}],[['--repair'],{}],[['--timeout-ms','999999'],{}],[['--unknown'],{}]]){

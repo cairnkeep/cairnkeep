@@ -511,7 +511,7 @@ indexes from valid full records but does not discard an invalid full record;
 only capture retention, explicit prune, or explicit uninstall purge removes
 trajectory sessions.
 
-Unreleased `trajectory search` and `trajectory read` are local commands
+Since 2.31.0, `trajectory search` and `trajectory read` are local commands
 for already captured evidence. They require an explicit project and apply
 the current built-in, process-environment and project redaction rules to
 payloads before matching or output. To select a custom rule file, export

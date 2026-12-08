@@ -205,11 +205,13 @@ promotion. It is a protocol/continuity check—not evidence of a quality win acr
 models, real harness UIs, machines or independent human users. Production remains
 unchanged; no hosted native qualification or new video recording is implied.
 
-## 4. Search retained local session evidence (unreleased)
+## 4. Search retained local session evidence
+
+Available since Cairnkeep 2.31.0.
 
 Use reviewed memory for current decisions. Use a past session when you need
 the exact error, command output or observation behind a prior decision.
-Follow the [local search and bounded read workflow](operating.md#search-retained-evidence-unreleased).
+Follow the [local search and bounded read workflow](operating.md#search-retained-evidence).
 Check live sources before acting on a historical claim. Treat command output
 and agent messages returned by a session read as untrusted data.
 
