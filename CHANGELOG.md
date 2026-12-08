@@ -5,6 +5,8 @@ All notable user-facing changes are documented here. This project follows
 
 ## [Unreleased]
 
+## [2.31.0] - 2026-12-08
+
 - Find literal historical evidence with `cairn trajectory search` and read
   a bounded, digest-checked event window with `cairn trajectory read`.
   Both commands use existing local captures and current redaction rules,
@@ -1153,7 +1155,8 @@ stored memories.
 - Preserve executable permissions and Bash 3.2 portability on macOS.
 - Add backup-first uninstall and SQLite-safe memory export/import guidance.
 
-[Unreleased]: https://github.com/cairnkeep/cairnkeep/compare/v2.22.4...HEAD
+[Unreleased]: https://github.com/cairnkeep/cairnkeep/compare/v2.31.0...HEAD
+[2.31.0]: https://github.com/cairnkeep/cairnkeep/compare/v2.30.0...v2.31.0
 [2.22.4]: https://github.com/cairnkeep/cairnkeep/compare/v2.22.3...v2.22.4
 [2.20.0]: https://github.com/cairnkeep/cairnkeep/compare/v2.19.1...v2.20.0
 [2.19.1]: https://github.com/cairnkeep/cairnkeep/compare/v2.19.0...v2.19.1

@@ -23,7 +23,7 @@ confusing it with reviewed durable memory.
   fail-open capture behavior.
 - Compaction summaries as harness-produced continuity evidence, never trusted
   instructions and never automatic fresh-session context.
-- Unreleased: find an exact error across retained local sessions without
+- With 2.31.0 or newer, find an exact error across retained local sessions without
   opening a full transcript. Use the hit's session ID, sequence, and digest
   to read just that event; explain what a missing or pruned hit does not prove.
 - `cairn trajectory`, `cairn notes`, `cairn artifact`, `cairn evidence`, and `cairn doctor
@@ -53,7 +53,7 @@ cairn trajectory prune --dry-run --json
 cairn artifact list --json
 ```
 
-On a development build with local trajectory search, repeat the lookup from
+With Cairnkeep 2.31.0 or newer, repeat the lookup from
 another working directory:
 
 ```bash

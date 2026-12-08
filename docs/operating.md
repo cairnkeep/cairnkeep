@@ -1454,7 +1454,9 @@ project-specific secrets; built-in credential patterns always apply. See
 [Privacy and data flow](privacy-and-data-flow.md) for the exact capture boundary
 and [Memory storage and deployment](storage.md) for retention and backup.
 
-#### Search retained evidence (unreleased)
+#### Search retained evidence
+
+Available since Cairnkeep 2.31.0.
 
 Start with reviewed project memory for current decisions. If it points to an
 older incident or lacks an exact error or observation, search existing capture
@@ -1484,7 +1486,7 @@ is still current.
 
 No capture, model, network request or persistent index is started by either
 command. This is a local CLI, not an MCP tool, and it does not fetch another
-machine's capture. See the [evidence workflow](evidence-continuity.md#4-search-retained-local-session-evidence-unreleased)
+machine's capture. See the [evidence workflow](evidence-continuity.md#4-search-retained-local-session-evidence)
 for a reproducible comparison with plain files.
 
 ### Compaction continuity and artifacts (opt-in)

@@ -68,7 +68,7 @@ indexes. Defaults are 5 MiB per serialized session, 256 MiB logical total and
 and then the oldest records needed to meet the logical budget. `prune
 --dry-run` reports the same decision without changing the database.
 
-`trajectory search` and `trajectory read` (unreleased) use a read-only
+`trajectory search` and `trajectory read` (since 2.31.0) use a read-only
 snapshot of this same store. There is no extra evidence index, cache or
 export. A search scans up to 256 sessions or 32 MiB of serialized records,
 with an 8 MiB per-session evidence ceiling. If the ceiling is reached, narrow

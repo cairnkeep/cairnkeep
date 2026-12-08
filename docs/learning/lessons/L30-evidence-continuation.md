@@ -42,7 +42,7 @@ readiness, or require a new subscription, local inference service or recording.
 Contributors can also build the source checkout and run
 `npm --prefix mcp-memory-server run check:evidence-continuation` offline.
 
-### Optional development-build comparison
+### Optional source-checkout comparison (2.31.0+)
 
 Run `npm --prefix mcp-memory-server run study:trajectory-evidence` to compare
 reviewed memory, literal session evidence, both together, and plain files
