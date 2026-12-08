@@ -56,7 +56,7 @@ Usage:
   cairn sync-omp [--check|--apply] [--live-root DIR]
   cairn doctor [--repair]
   cairn doctor --remote [--search] [--scope SCOPE] [--project-id ID] [--timeout-ms N] [--json]
-  cairn trajectory <list|show|prune>
+  cairn trajectory <list|show|prune|search|read>
   cairn proposals <create|list|show|apply|doctor>
   cairn wiki-evidence <plan|apply|check> --project PATH
   cairn continuation <create|show> --project PATH
@@ -120,7 +120,15 @@ export async function main(argv) {
   if (nodeEntry) {
     // Preserve the historical dispatcher contract: child Node resolution comes
     // from PATH, which supports managed runtimes and test/probe wrappers.
-    run("node", [resolve(ROOT, "mcp-memory-server", "dist", nodeEntry), ...args]);
+    const evidence = command === "trajectory" && ["search", "read"].includes(args[0]);
+    try {
+      run("node", [resolve(ROOT, "mcp-memory-server", "dist", nodeEntry), ...args],
+        evidence ? { timeout: 15000, killSignal: "SIGKILL" } : {});
+    } catch (error) {
+      if (!evidence || error.code !== "ETIMEDOUT") throw error;
+      console.error("Trajectory evidence read timed out; narrow the search or check the redaction rules.");
+      process.exitCode = 2;
+    }
     return;
   }
 

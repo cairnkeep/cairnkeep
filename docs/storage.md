@@ -68,6 +68,16 @@ indexes. Defaults are 5 MiB per serialized session, 256 MiB logical total and
 and then the oldest records needed to meet the logical budget. `prune
 --dry-run` reports the same decision without changing the database.
 
+`trajectory search` and `trajectory read` (unreleased) use a read-only
+snapshot of this same store. There is no extra evidence index, cache or
+export. A search scans up to 256 sessions or 32 MiB of serialized records,
+with an 8 MiB per-session evidence ceiling. If the ceiling is reached, narrow
+the date or session filter: the command does not silently skip an oversized
+record and continue. Later reads see completed prune or replacement
+transactions; a concurrent read already in progress may finish against its
+earlier snapshot. The session digest identifies the stored revision but is
+not an authenticity or current-state guarantee.
+
 ## Playbook policy and receipt storage
 
 The project policy is `.ai/playbooks.json`, a strict schema-versioned file with

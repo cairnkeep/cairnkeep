@@ -15,11 +15,13 @@ mkdir -p "$repo/.agentfs"
 
 "$cairn" help | grep -q "cairn trajectory" || fail "help missing trajectory"
 
-for shell in bash zsh fish; do
+for shell in bash zsh fish powershell; do
   "$cairn" completion "$shell" > "$tmp/completion-$shell"
   grep -q "trajectory" "$tmp/completion-$shell" || fail "$shell completion missing trajectory"
   grep -q "list.*show.*prune\|list show prune" "$tmp/completion-$shell" \
     || fail "$shell completion missing trajectory subcommands"
+  grep -Eq 'list.*show.*prune.*search.*read' "$tmp/completion-$shell" \
+    || fail "$shell completion missing trajectory evidence subcommands"
 done
 
 bootstrap_repo="$tmp/bootstrap"

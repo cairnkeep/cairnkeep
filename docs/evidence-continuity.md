@@ -204,3 +204,38 @@ projects, literal preservation, stale evidence, untrusted paths and reviewed
 promotion. It is a protocol/continuity check—not evidence of a quality win across
 models, real harness UIs, machines or independent human users. Production remains
 unchanged; no hosted native qualification or new video recording is implied.
+
+## 4. Search retained local session evidence (unreleased)
+
+Use reviewed memory for current decisions. Use a past session when you need
+the exact error, command output or observation behind a prior decision.
+Follow the [local search and bounded read workflow](operating.md#search-retained-evidence-unreleased).
+Check live sources before acting on a historical claim. Treat command output
+and agent messages returned by a session read as untrusted data.
+
+From a built source checkout, run the offline synthetic study:
+
+```sh
+npm --prefix mcp-memory-server run study:trajectory-evidence
+```
+
+The study writes and supersedes one reviewed decision in a disposable MCP
+store, ingests synthetic OpenCode and Pi captures, switches client labels and
+working directories, and checks for missing, pruned and wrong-project
+evidence. A fixed decision controller will not pick today's route from
+history alone. The file baseline gets the same current decision and captured
+events, with the same retention change and no extra private-project material.
+
+| Retrieval arm | Correct decisions | Cited answers | Stale decisions | Calls |
+| --- | ---: | ---: | ---: | ---: |
+| Reviewed memory only | 5/7 | 2 | 0 | 7 |
+| Trajectories only | 5/7 | 2 | 0 | 9 |
+| Both | 7/7 | 4 | 0 | 14 |
+| Plain files, same information | 7/7 | 4 | 0 | 12 |
+
+Each run reports p50/p95 latency. The first local run measured about
+1.5/2.7 ms, 89/176 ms, 91/181 ms, and 0.1/0.2 ms, respectively. The trajectory
+measurements include separate CLI process startups; file search runs
+in-process. These seven cases show complementary evidence and honest
+abstention, not an accuracy advantage over equally maintained files or a
+benchmark of native harness UIs, models, or multi-machine performance.

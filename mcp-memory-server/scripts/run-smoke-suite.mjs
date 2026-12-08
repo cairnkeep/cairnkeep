@@ -68,6 +68,7 @@ export const smokeChecks = Object.freeze([
   check("trajectory-roundtrip", 4, node("smoke-trajectory-roundtrip.mjs")),
   check("trajectory-redaction", 1, node("smoke-trajectory-redaction.mjs")),
   check("trajectory-retention", 3, node("smoke-trajectory-retention.mjs")),
+  check("trajectory-evidence", 12, node("smoke-trajectory-evidence.mjs")),
   check("note-signatures", 1, node("smoke-note-signatures.mjs")),
   check("note-distillation", 3, node("smoke-note-distillation.mjs")),
   check("note-enrichment", 2, node("smoke-note-enrichment.mjs")),

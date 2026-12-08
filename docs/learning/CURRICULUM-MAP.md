@@ -29,6 +29,7 @@ been rehearsed.
 | Rootless containers and persistent service operation | L01 | L11 | L01 Ready; L11 Brief |
 | Private managed distributions | L12 | L12 | Brief; optional |
 | Structured trajectories and Pi capture adapter | L13 | L13 | Brief; default off |
+| Local trajectory search and digest-pinned event reads | L13 | L13, L30 | Unreleased; existing captures only |
 | Hindsight-note distillation, lookup, enrichment, and promotion | L13 | L13-L14 | Brief; default off |
 | Compaction continuity and immutable artifacts | L13 | L13 | Brief; default off |
 | Git-linked work evidence | L13 | L13 | Lab + recording outline; default off |
